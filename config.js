@@ -6,7 +6,7 @@
 // ⚠️  La clé anon/publishable fournie est déjà intégrée.
 // ============================================================
 
-const SUPABASE_URL  = 'VOTRE_SUPABASE_URL'; // ex: https://abcdefgh.supabase.co
+const SUPABASE_URL  = 'https://lhelfggczeybornhemsf.supabase.co'; // ex: https://abcdefgh.supabase.co
 const SUPABASE_ANON = 'sb_publishable_rvOSgbkjsZRcwGCenkzY_g_5am-b6dk';
 
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
