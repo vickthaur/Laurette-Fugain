@@ -1,0 +1,33 @@
+{
+  "name": "Laurette Fugain × BDS",
+  "short_name": "LF Ambassador",
+  "description": "Application ambassadeur BDS pour la campagne de don de moelle osseuse Laurette Fugain",
+  "start_url": "/dashboard.html",
+  "display": "standalone",
+  "background_color": "#12041b",
+  "theme_color": "#5e227f",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon-72.png",   "sizes": "72x72",   "type": "image/png" },
+    { "src": "icons/icon-96.png",   "sizes": "96x96",   "type": "image/png" },
+    { "src": "icons/icon-128.png",  "sizes": "128x128", "type": "image/png" },
+    { "src": "icons/icon-192.png",  "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png",  "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inscrire un donneur",
+      "short_name": "Inscription",
+      "url": "/dashboard.html?action=register",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Classement",
+      "short_name": "Classement",
+      "url": "/dashboard.html#leaderboard",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ],
+  "categories": ["health", "sports", "social"],
+  "lang": "fr"
+}

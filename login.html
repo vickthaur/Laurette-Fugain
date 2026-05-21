@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#12041b"/>
+  <title>Connexion — BDS × Laurette Fugain</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+</head>
+<body class="login-page">
+
+  <div class="login-container">
+
+    <!-- Décoration bg -->
+    <div class="login-bg-orb orb-1"></div>
+    <div class="login-bg-orb orb-2"></div>
+
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo-wrap">
+        <img src="icons/logo-laurette.png" alt="Laurette Fugain" class="login-logo" onerror="this.style.display='none'"/>
+        <div class="login-logo-fallback">
+          <span class="login-logo-icon">💜</span>
+          <div>
+            <div class="login-brand-main">Laurette Fugain</div>
+            <div class="login-brand-sub">BDS Ambassador</div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="login-title">Bienvenue,<br/><span class="txt-flavy">Ambassadeur</span></h1>
+      <p class="login-subtitle">Connecte-toi pour accéder à ton espace BDS et participer au classement national.</p>
+
+      <!-- Formulaire login -->
+      <div id="form-login" class="login-form">
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" class="form-input" placeholder="ton@email.fr" autocomplete="email" inputmode="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Mot de passe</label>
+          <div class="input-password-wrap">
+            <input id="password" type="password" class="form-input" placeholder="••••••••" autocomplete="current-password"/>
+            <button class="btn-eye" type="button" onclick="togglePassword('password', this)">👁</button>
+          </div>
+        </div>
+        <div class="login-forgot">
+          <button class="btn-link" onclick="showForm('reset')">Mot de passe oublié ?</button>
+        </div>
+        <button class="btn btn-flavy" onclick="handleLogin()">Se connecter</button>
+        <div class="login-divider"><span>ou</span></div>
+        <button class="btn btn-outline" onclick="showForm('register')">Créer un compte ambassadeur</button>
+      </div>
+
+      <!-- Formulaire register -->
+      <div id="form-register" class="login-form hidden">
+        <div class="form-group">
+          <label class="form-label" for="r-name">Prénom & Nom</label>
+          <input id="r-name" type="text" class="form-input" placeholder="Marie Dupont" autocomplete="name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="r-email">Email étudiant</label>
+          <input id="r-email" type="email" class="form-input" placeholder="m.dupont@univ.fr" autocomplete="email" inputmode="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="r-password">Mot de passe</label>
+          <div class="input-password-wrap">
+            <input id="r-password" type="password" class="form-input" placeholder="8 caractères minimum" autocomplete="new-password"/>
+            <button class="btn-eye" type="button" onclick="togglePassword('r-password', this)">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="r-bds">Ton BDS</label>
+          <select id="r-bds" class="form-input form-select">
+            <option value="">Choisir ton établissement…</option>
+          </select>
+        </div>
+        <button class="btn btn-flavy" onclick="handleRegister()">Créer mon compte</button>
+        <div class="login-divider"><span>ou</span></div>
+        <button class="btn btn-outline" onclick="showForm('login')">← Retour connexion</button>
+      </div>
+
+      <!-- Formulaire reset -->
+      <div id="form-reset" class="login-form hidden">
+        <p class="form-hint">Saisis ton adresse email : tu recevras un lien pour réinitialiser ton mot de passe.</p>
+        <div class="form-group">
+          <label class="form-label" for="reset-email">Email</label>
+          <input id="reset-email" type="email" class="form-input" placeholder="ton@email.fr" inputmode="email"/>
+        </div>
+        <button class="btn btn-flavy" onclick="handleReset()">Envoyer le lien</button>
+        <div class="login-divider"><span>ou</span></div>
+        <button class="btn btn-outline" onclick="showForm('login')">← Retour connexion</button>
+      </div>
+
+    </div><!-- /login-card -->
+  </div><!-- /login-container -->
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container"></div>
+  <!-- Loading -->
+  <div id="loading-overlay" class="loading-overlay hidden"><div class="spinner"></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Redirect si déjà connecté
+    (async () => {
+      const s = await getSession();
+      if (s) window.location.href = 'dashboard.html';
+    })();
+
+    // Charge les BDS pour le select
+    async function loadBdsList() {
+      const { data } = await supabase.from('bds').select('id, name, school').order('school');
+      const sel = document.getElementById('r-bds');
+      (data || []).forEach(b => {
+        const o = document.createElement('option');
+        o.value = b.id;
+        o.textContent = `${b.school} — ${b.name}`;
+        sel.appendChild(o);
+      });
+    }
+    loadBdsList();
+
+    function showForm(name) {
+      ['login','register','reset'].forEach(f => {
+        document.getElementById('form-' + f).classList.toggle('hidden', f !== name);
+      });
+    }
+
+    function togglePassword(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+    }
+
+    async function handleLogin() {
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) { toast('Remplis tous les champs', 'error'); return; }
+      showLoading();
+      try {
+        await login(email, password);
+        window.location.href = 'dashboard.html';
+      } catch(e) {
+        toast(e.message || 'Identifiants incorrects', 'error');
+      } finally { hideLoading(); }
+    }
+
+    async function handleRegister() {
+      const name  = document.getElementById('r-name').value.trim();
+      const email = document.getElementById('r-email').value.trim();
+      const pass  = document.getElementById('r-password').value;
+      const bds   = document.getElementById('r-bds').value;
+      if (!name || !email || !pass || !bds) { toast('Remplis tous les champs', 'error'); return; }
+      if (pass.length < 8) { toast('Mot de passe trop court (8 min)', 'error'); return; }
+      showLoading();
+      try {
+        await register(email, pass, name, bds);
+        toast('Compte créé ! Vérifie ta boite mail pour confirmer.', 'success');
+        showForm('login');
+      } catch(e) {
+        toast(e.message || 'Erreur lors de la création', 'error');
+      } finally { hideLoading(); }
+    }
+
+    async function handleReset() {
+      const email = document.getElementById('reset-email').value.trim();
+      if (!email) { toast('Saisis ton email', 'error'); return; }
+      showLoading();
+      try {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + '/login.html'
+        });
+        if (error) throw error;
+        toast('Lien envoyé ! Vérifie ta boite mail.', 'success');
+        showForm('login');
+      } catch(e) {
+        toast(e.message || 'Erreur', 'error');
+      } finally { hideLoading(); }
+    }
+
+    // Touche Entrée sur les champs
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const vis = ['login','register','reset'].find(f => !document.getElementById('form-'+f).classList.contains('hidden'));
+        if (vis === 'login') handleLogin();
+        else if (vis === 'register') handleRegister();
+        else if (vis === 'reset') handleReset();
+      }
+    });
+  </script>
+</body>
+</html>

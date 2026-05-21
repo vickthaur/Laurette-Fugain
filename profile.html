@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#12041b"/>
+  <title>Profil — BDS × Laurette Fugain</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="logo-wrapper">
+      <img src="icons/logo-laurette.png" alt="Laurette Fugain" class="logo-laurette-bds" onerror="this.style.display='none'"/>
+      <div id="bds-badge" class="bds-badge">—</div>
+    </div>
+    <div class="header-right">
+      <a id="admin-link" href="admin.html" class="btn-icon btn-flavy-soft hidden" title="Panel admin">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </a>
+      <button class="btn-icon btn-danger-soft" onclick="confirmLogout()" title="Déconnexion">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Hero profil -->
+    <div class="profile-hero">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar-initials">—</div>
+        <button class="avatar-edit-btn" onclick="document.getElementById('avatar-upload').click()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="uploadAvatar(this)"/>
+      </div>
+      <div class="profile-hero-info">
+        <h1 class="profile-name" id="profile-fullname">—</h1>
+        <p class="profile-role" id="profile-role">—</p>
+        <div class="profile-bds-tag" id="profile-bds-tag">—</div>
+      </div>
+    </div>
+
+    <!-- Stats perso -->
+    <div class="stats-grid stats-grid--3">
+      <div class="stat-box">
+        <h3 id="prof-stat-registrations">—</h3>
+        <p>Inscriptions</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="prof-stat-events">—</h3>
+        <p>Événements</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="prof-stat-comms">—</h3>
+        <p>Comm. envoyées</p>
+      </div>
+    </div>
+
+    <!-- Section : Informations -->
+    <div class="profile-section">
+      <div class="section-header">
+        <h2>Mes informations</h2>
+        <button class="btn-link txt-flavy" id="btn-edit-profile" onclick="toggleEditProfile(true)">Modifier</button>
+      </div>
+
+      <!-- Vue lecture -->
+      <div id="profile-view" class="profile-info-card">
+        <div class="profile-info-row">
+          <span class="profile-info-label">Nom complet</span>
+          <span class="profile-info-value" id="view-fullname">—</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Email</span>
+          <span class="profile-info-value" id="view-email">—</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Téléphone</span>
+          <span class="profile-info-value" id="view-phone">—</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Université / École</span>
+          <span class="profile-info-value" id="view-school">—</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Membre depuis</span>
+          <span class="profile-info-value" id="view-since">—</span>
+        </div>
+      </div>
+
+      <!-- Vue édition -->
+      <div id="profile-edit" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Nom complet</label>
+          <input id="edit-fullname" type="text" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input id="edit-phone" type="tel" class="form-input" inputmode="tel"/>
+        </div>
+        <div class="form-row">
+          <button class="btn btn-outline" onclick="toggleEditProfile(false)">Annuler</button>
+          <button class="btn btn-flavy" onclick="saveProfile()">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section : Sécurité -->
+    <div class="profile-section">
+      <h2>Sécurité</h2>
+      <div class="profile-action-list">
+        <button class="profile-action-item" onclick="openPasswordModal()">
+          <div class="pa-icon">🔐</div>
+          <div class="pa-text">
+            <span class="pa-title">Changer le mot de passe</span>
+            <span class="pa-sub">Mise à jour de tes identifiants</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section : Notifications -->
+    <div class="profile-section">
+      <h2>Notifications</h2>
+      <div class="notif-settings" id="notif-settings">
+        <div class="notif-row">
+          <div>
+            <p class="notif-title">Nouvelles inscriptions</p>
+            <p class="notif-sub">Quand un donneur est ajouté à ton BDS</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="notif-registrations" onchange="saveNotifSetting('registrations', this.checked)"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="notif-row">
+          <div>
+            <p class="notif-title">Rappels planning</p>
+            <p class="notif-sub">24h avant chaque événement</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="notif-planning" onchange="saveNotifSetting('planning', this.checked)"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="notif-row">
+          <div>
+            <p class="notif-title">Classement</p>
+            <p class="notif-sub">Changement de position dans le classement</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="notif-ranking" onchange="saveNotifSetting('ranking', this.checked)"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section : Ressources -->
+    <div class="profile-section">
+      <h2>Ressources ambassadeur</h2>
+      <div class="resources-grid">
+        <a href="#" class="resource-card" onclick="downloadKit('kit-ambassadeur')">
+          <div class="resource-icon">📦</div>
+          <span>Kit ambassadeur</span>
+        </a>
+        <a href="#" class="resource-card" onclick="downloadKit('guide-sensibilisation')">
+          <div class="resource-icon">📖</div>
+          <span>Guide sensibilisation</span>
+        </a>
+        <a href="faq.html" class="resource-card">
+          <div class="resource-icon">❓</div>
+          <span>FAQ don de moelle</span>
+        </a>
+        <a href="partners.html" class="resource-card">
+          <div class="resource-icon">🤝</div>
+          <span>Nos partenaires</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Déconnexion -->
+    <button class="btn btn-danger btn-logout" onclick="confirmLogout()">Se déconnecter</button>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Accueil</span>
+    </a>
+    <a href="planning.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Planning</span>
+    </a>
+    <a href="comms.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Comms</span>
+    </a>
+    <a href="faq.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>FAQ</span>
+    </a>
+    <a href="profile.html" class="nav-item active">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
+    </a>
+  </nav>
+
+</div>
+
+<!-- MODAL : Changer le mot de passe -->
+<div id="password-modal" class="modal-overlay hidden" onclick="overlayClose(event,'password-modal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h3>Changer le mot de passe</h3>
+      <button class="btn-close" onclick="closeModal('password-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Nouveau mot de passe *</label>
+        <div class="input-password-wrap">
+          <input id="new-password" type="password" class="form-input" placeholder="8 caractères minimum" autocomplete="new-password"/>
+          <button class="btn-eye" type="button" onclick="togglePassword('new-password', this)">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirmer *</label>
+        <div class="input-password-wrap">
+          <input id="confirm-password" type="password" class="form-input" placeholder="Répète le mot de passe" autocomplete="new-password"/>
+          <button class="btn-eye" type="button" onclick="togglePassword('confirm-password', this)">👁</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('password-modal')">Annuler</button>
+      <button class="btn btn-flavy" onclick="changePassword()">Mettre à jour</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL : Confirmer déconnexion -->
+<div id="logout-modal" class="modal-overlay hidden" onclick="overlayClose(event,'logout-modal')">
+  <div class="modal-sheet modal-sheet--small">
+    <div class="modal-handle"></div>
+    <div class="modal-body modal-body--center">
+      <div class="confirm-icon">🚪</div>
+      <h3>Se déconnecter ?</h3>
+      <p>Tu devras te reconnecter pour accéder à l'application.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('logout-modal')">Annuler</button>
+      <button class="btn btn-danger" onclick="handleLogout()">Déconnexion</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<div id="loading-overlay" class="loading-overlay hidden"><div class="spinner"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initProfile);</script>
+</body>
+</html>
